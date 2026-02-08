@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Innovation Platform</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>GenAI Innovation Platform</h1>
+        <nav>
+            <a href="#candidate">Candidate</a> |
+            <a href="#client">Client</a> |
+            <a href="#tracking">Tracking</a>
+        </nav>
+    </header>
+    <main>
+        <div id="notificationBar" style="display:none;position:fixed;top:10px;right:10px;z-index:1000;background:#4299e1;color:#fff;padding:1em 2em;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);font-weight:500;"></div>
+        <div id="auditLog" style="position:fixed;bottom:10px;right:10px;z-index:900;width:350px;max-height:300px;overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.10);padding:1em;font-size:0.95em;display:none;"></div>
+        <button id="toggleAuditLog" style="position:fixed;bottom:320px;right:10px;z-index:950;background:#4299e1;color:#fff;border:none;padding:0.5em 1.2em;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.10);cursor:pointer;">Show Audit Log</button>
+        <div id="filterSection" style="margin-bottom:2em;">
+            <h3>Filter Candidates</h3>
+            <input type="text" id="filterName" placeholder="Filter by name">
+            <input type="text" id="filterPosition" placeholder="Filter by position">
+            <input type="text" id="filterSkills" placeholder="Filter by skills">
+            <button type="button" id="applyFilter">Apply Filter</button>
+        </div>
+        <section id="candidate">
+            <h2>Candidate Registration</h2>
+            <form id="candidateForm" class="flex-form">
+                <div class="form-row">
+                    <label>Name:<input type="text" name="name" required></label>
+                    <label>Email:<input type="email" name="email" required></label>
+                    <label>Phone:<input type="text" name="phone"></label>
+                </div>
+                <div class="form-row">
+                    <label>Location:<input type="text" name="location"></label>
+                    <label>Position:<input type="text" name="position" placeholder="e.g. Developer, Analyst"></label>
+                    <label>Skills:<input type="text" name="skills" placeholder="e.g. Java, Python, SQL"></label>
+                    <label>Resume:<input type="file" name="resume"></label>
+                </div>
+                <div class="form-row">
+                    <label>Notes/Comments:<textarea name="notes" rows="2" style="width:100%;resize:vertical;" placeholder="Add notes or comments..."></textarea></label>
+                </div>
+                <button type="submit">Register</button>
+            </form>
+            <div id="candidateList"></div>
+        </section>
+        <section id="client">
+            <h2>Client Registration</h2>
+            <form id="clientForm" class="flex-form">
+                <div class="form-row">
+                    <label>Client Name:<input type="text" name="clientName" required></label>
+                    <label>Contact Email:<input type="email" name="contactEmail"></label>
+                    <label>Location:<input type="text" name="clientLocation"></label>
+                </div>
+                <button type="submit">Register Client</button>
+            </form>
+            <div id="clientList"></div>
+        </section>
+        <section id="tracking">
+            <h2>Candidate Tracking</h2>
+            <form id="trackingForm" class="flex-form">
+                <div class="form-row">
+                    <label>Candidate Name:
+                        <input type="text" name="trackCandidate" id="trackCandidateInput" list="candidateListDatalist" autocomplete="off" required>
+                        <datalist id="candidateListDatalist"></datalist>
+                    </label>
+                    <label>Client Name:
+                        <input type="text" name="trackClient" id="trackClientInput" list="clientListDatalist" autocomplete="off" required>
+                        <datalist id="clientListDatalist"></datalist>
+                    </label>
+                    <label>Status:
+                        <select name="status">
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="interview">Interview Round</option>
+                            <option value="final">Final Round</option>
+                            <option value="selected">Selected</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </label>
+                    <label>Date:
+                        <input type="date" name="trackDate">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>Notes/Comments:<textarea name="trackNotes" rows="2" style="width:100%;resize:vertical;" placeholder="Add notes or comments..."></textarea></label>
+                </div>
+                <button type="submit">Update Status</button>
+            </form>
+            <div id="trackingList"></div>
+        </section>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

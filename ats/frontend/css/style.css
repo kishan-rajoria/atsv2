@@ -1,0 +1,123 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(120deg, #e3eafc 0%, #f8fafc 100%);
+    min-height: 100vh;
+}
+header {
+    background: #2d3748;
+    color: #fff;
+    padding: 2em 0 1em 0;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+header h1 {
+    margin: 0 0 0.5em 0;
+    font-size: 2.2em;
+    letter-spacing: 1px;
+}
+nav a {
+    color: #cbd5e1;
+    margin: 0 1.5em;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+nav a:hover {
+    color: #fff;
+}
+main {
+    width: 100vw;
+    min-height: calc(100vh - 80px);
+    margin: 0;
+    background: #fff;
+    padding: 2.5em 4vw;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+section {
+    margin-bottom: 2.5em;
+    width: 100%;
+    box-sizing: border-box;
+}
+section h2 {
+    color: #2d3748;
+    margin-bottom: 1em;
+    font-size: 1.4em;
+    border-left: 4px solid #4299e1;
+    padding-left: 0.5em;
+}
+form label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0.7em;
+    font-weight: 500;
+    flex: 1 1 0;
+    min-width: 150px;
+    margin-right: 1.5em;
+}
+.flex-form .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5em;
+    margin-bottom: 0.7em;
+}
+form input, form select {
+    margin-top: 0.3em;
+    padding: 0.4em 0.7em;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 1em;
+    margin-bottom: 0.5em;
+    background: #f8fafc;
+    transition: border 0.2s;
+}
+form input:focus, form select:focus {
+    border: 1.5px solid #4299e1;
+    outline: none;
+}
+button {
+    margin-top: 1em;
+    padding: 0.6em 2em;
+    background: linear-gradient(90deg, #4299e1 0%, #3182ce 100%);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(66,153,225,0.08);
+    transition: background 0.2s;
+}
+button:hover {
+    background: linear-gradient(90deg, #3182ce 0%, #4299e1 100%);
+}
+#candidateList, #clientList, #trackingList {
+    margin-top: 1.2em;
+    background: #f1f5f9;
+    padding: 1.2em;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    font-size: 1.05em;
+}
+#candidateList div, #clientList div, #trackingList div {
+    margin-bottom: 0.7em;
+    padding-bottom: 0.5em;
+    border-bottom: 1px solid #e2e8f0;
+}
+#candidateList div:last-child, #clientList div:last-child, #trackingList div:last-child {
+    border-bottom: none;
+}
+@media (max-width: 900px) {
+    main {
+        padding: 1em 0.5em;
+        max-width: 98vw;
+    }
+    section h2 {
+        font-size: 1.1em;
+    }
+}
